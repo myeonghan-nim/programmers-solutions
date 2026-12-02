@@ -8,7 +8,6 @@ def solution(sequence):
         plus_value = number * sign
         minus_value = -plus_value
 
-        # 각 위치에서 끝나는 최대 구간 합: 여기서 새로 시작하거나 앞 구간에 이어붙이거나
         plus_current = max(plus_value, plus_current + plus_value)
         minus_current = max(minus_value, minus_current + minus_value)
         answer = max(answer, plus_current, minus_current)

@@ -9,7 +9,7 @@ def solution(gems):
     for end, gem in enumerate(gems):
         counts[gem] = counts.get(gem, 0) + 1
 
-        while len(counts) == target:  # 모든 종류가 들어 있는 동안 왼쪽을 줄여 본다
+        while len(counts) == target:
             if end - start < best_end - best_start:
                 best_start, best_end = start, end
 

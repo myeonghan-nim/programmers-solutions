@@ -10,13 +10,13 @@ def solution(cookie):
         while True:
             if left == right and left > answer:
                 answer = left
-            if left <= right and li >= 0:  # 왼쪽 합이 작거나 같으면 왼쪽으로 확장
+            if left <= right and li >= 0:
                 left += cookie[li]
                 li -= 1
             elif right <= left and ri < n:
                 right += cookie[ri]
                 ri += 1
-            else:  # 더 넓힐 곳이 없으면 이 경계는 끝
+            else:
                 break
 
     return answer

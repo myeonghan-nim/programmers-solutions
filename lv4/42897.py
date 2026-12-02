@@ -4,7 +4,6 @@ def solution(money):
     def rob(arr):
         prev = curr = 0
         for m in arr:
-            # 이번 집을 털면 prev + m, 안 털면 curr 그대로
             prev, curr = curr, max(curr, prev + m)
         return curr
 

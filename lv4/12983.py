@@ -9,11 +9,11 @@ def solution(strs, t):
     dp[0] = 0
 
     for i in range(n):
-        if dp[i] == INF:  # 앞 i글자를 만들 수 없으면 건너뛴다
+        if dp[i] == INF:
             continue
 
         for word in words:
-            if t.startswith(word, i):  # i번째 위치부터 word가 그대로 이어지는지 확인
+            if t.startswith(word, i):
                 next_index = i + len(word)
                 dp[next_index] = min(dp[next_index], dp[i] + 1)
 

@@ -22,9 +22,9 @@ def solution(jobs):
         if waiting:
             duration, request, _ = heapq.heappop(waiting)
             time += duration
-            total_turnaround += time - request  # 반환 시간 = 종료 시각 - 요청 시각
+            total_turnaround += time - request
             completed += 1
         else:
-            time = jobs_by_request[next_job][0]  # 대기 작업이 없으면 다음 요청 시각으로 점프
+            time = jobs_by_request[next_job][0]
 
-    return total_turnaround // n  # 평균의 정수 부분
+    return total_turnaround // n

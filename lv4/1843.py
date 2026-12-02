@@ -25,7 +25,6 @@ def solution(arr):
                     candidate_max = max_dp[i][k] + max_dp[k + 1][j]
                     candidate_min = min_dp[i][k] + min_dp[k + 1][j]
                 else:
-                    # 빼기: 최대가 되려면 뒤쪽의 최솟값을, 최소가 되려면 뒤쪽의 최댓값을 뺀다
                     candidate_max = max_dp[i][k] - min_dp[k + 1][j]
                     candidate_min = min_dp[i][k] - max_dp[k + 1][j]
 

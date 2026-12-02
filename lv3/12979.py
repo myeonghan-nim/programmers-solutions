@@ -6,11 +6,11 @@ def solution(n, stations, w):
     now = 1  # 아직 전파가 닿지 않은 가장 왼쪽 아파트 번호
     coverage = 2 * w + 1
     for station in stations:
-        left = station - w  # 이 기지국이 덮는 왼쪽 끝
+        left = station - w
         if now < left:
-            gap = left - now  # 빈 구간 길이
+            gap = left - now
             q, r = divmod(gap, coverage)
-            answer += q + (1 if r else 0)  # 올림 나눗셈
+            answer += q + (1 if r else 0)
         now = station + w + 1
 
     # 마지막 기지국 오른쪽에 남은 빈 구간 처리

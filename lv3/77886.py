@@ -10,7 +10,7 @@ def solution(s):
 
         for c in x:
             stack.append(c)
-            if c == '0' and len(stack) >= 3 and stack[-2] == '1' and stack[-3] == '1':  # 끝 3글자가 "110"
+            if c == '0' and len(stack) >= 3 and stack[-2] == '1' and stack[-3] == '1':
                 stack.pop()
                 stack.pop()
                 stack.pop()

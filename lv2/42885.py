@@ -6,7 +6,7 @@ def solution(people, limit):
     cnt = 0
     while left < right:
         remain = limit - people[right]
-        if remain >= people[left]:  # 가장 가벼운 사람이 같이 탈 수 있으면 함께 태운다
+        if remain >= people[left]:
             left += 1
         cnt += 1
         right -= 1

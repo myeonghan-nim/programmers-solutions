@@ -9,7 +9,6 @@ def solution(operations):
     alive = [False] * len(operations)  # 연산 번호(uid)로 각 원소의 생존 여부 관리
 
     def prune(heap):
-        # 힙 꼭대기에 쌓인 이미 삭제된 원소들을 제거
         while heap and not alive[heap[0][1]]:
             heapq.heappop(heap)
 

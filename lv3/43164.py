@@ -16,8 +16,8 @@ def solution(tickets):
     while stack:
         airport = stack[-1]
         if airport not in graph or not graph[airport]:
-            route.append(stack.pop())  # 더 갈 곳이 없으면 경로 확정
+            route.append(stack.pop())
         else:
-            stack.append(graph[airport].popleft())  # 알파벳순으로 가장 빠른 도착지로 이동
+            stack.append(graph[airport].popleft())
 
     return route[::-1]

@@ -9,5 +9,5 @@ def solution(m, n, puddles):
             if (x, y) in blocked:
                 mat[x] = 0
             elif x > 1:
-                mat[x] = (mat[x] + mat[x - 1]) % 1_000_000_007  # 위 칸 + 왼쪽 칸
+                mat[x] = (mat[x] + mat[x - 1]) % 1_000_000_007
     return mat[m]

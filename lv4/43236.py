@@ -18,7 +18,7 @@ def solution(distance, rocks, n):
             gap = point - previous
 
             if gap < mid:
-                removed += 1  # 간격이 좁으면 이 바위를 제거한다고 가정
+                removed += 1
             else:
                 previous = point
 

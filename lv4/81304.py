@@ -25,7 +25,6 @@ def solution(n, start, end, roads, traps):
             continue
         flipped = 1 if mask & bit[u] else 0
         for v, c, reverse in adj[u]:
-            # 두 끝의 뒤집힘이 같으면 원래 방향, 다르면 반대 방향으로만 이동 가능
             if (flipped ^ (1 if mask & bit[v] else 0)) != reverse:
                 continue
             nmask = mask ^ bit[v]  # 도착한 방이 함정이면 그 함정 상태를 뒤집음

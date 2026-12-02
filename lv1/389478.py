@@ -9,7 +9,7 @@ def solution(n, w, num):
 
     for k in box_map:
         idx = 1
-        for v in box_map[k][::-1]:  # 맨 위 상자부터 아래로 확인
+        for v in box_map[k][::-1]:
             if v == num - 1:
                 return idx
             idx += 1

@@ -12,7 +12,7 @@ def solution(n, costs):
     answer = count = 0
     for a, b, cost in sorted(costs, key=lambda x: x[2]):
         a, b = find(a), find(b)
-        if a != b:  # 다른 그룹이면 이 다리를 채택하고 그룹을 합친다
+        if a != b:
             parent[b] = a
             answer += cost
             count += 1

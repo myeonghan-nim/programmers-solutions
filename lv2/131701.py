@@ -11,6 +11,6 @@ def solution(elements):
     sums = set()
     for length in range(1, n + 1):
         for start in range(n):
-            sums.add(prefix[start + length] - prefix[start])  # 구간 [start, start+length)의 합
+            sums.add(prefix[start + length] - prefix[start])
 
     return len(sums)

@@ -9,5 +9,5 @@ def solution(message, spoiler_ranges):
     pos = 0  # 현재 단어의 시작 인덱스
     for word in message.split(" "):
         (hidden if any(spoiled[pos : pos + len(word)]) else shown).add(word)  # 문자 하나라도 스포 구간에 있으면 스포 단어
-        pos += len(word) + 1  # 단어 길이 + 공백 하나
+        pos += len(word) + 1
     return len(hidden - shown)

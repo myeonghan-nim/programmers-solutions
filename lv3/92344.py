@@ -14,11 +14,11 @@ def solution(board, skill):
         damage[r2 + 1][c1] -= degree
         damage[r2 + 1][c2 + 1] += degree
 
-    for r in range(n + 1):  # 가로 방향 누적
+    for r in range(n + 1):
         for c in range(1, m + 1):
             damage[r][c] += damage[r][c - 1]
 
-    for c in range(m + 1):  # 세로 방향 누적
+    for c in range(m + 1):
         for r in range(1, n + 1):
             damage[r][c] += damage[r - 1][c]
 

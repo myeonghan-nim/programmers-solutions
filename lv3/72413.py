@@ -15,7 +15,6 @@ def solution(n, s, a, b, fares):
     for k in range(1, n + 1):
         for i in range(1, n + 1):
             for j in range(1, n + 1):
-                # k를 거쳐 가는 길이 더 싸면 갱신
                 graph[i][j] = min(graph[i][j], graph[i][k] + graph[k][j])
 
     for i in range(1, n + 1):

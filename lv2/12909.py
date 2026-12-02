@@ -6,7 +6,7 @@ def solution(s):
         if char == "(":
             left += 1
         else:
-            if left < 1:  # 짝이 될 '('가 없는데 ')'가 나온 경우
+            if left < 1:
                 return False
             else:
                 left -= 1

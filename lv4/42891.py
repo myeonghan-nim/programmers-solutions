@@ -12,7 +12,7 @@ def solution(food_times, k):
         m = n - idx  # 아직 남아 있는 음식 수
         chunk = (t - prev) * m  # 남은 음식 전부를 (t - prev)바퀴 먹는 데 드는 시간
         if k < chunk:
-            rest = sorted(foods[idx:], key=lambda x: x[1])  # 남은 음식을 번호 순으로
+            rest = sorted(foods[idx:], key=lambda x: x[1])
             return rest[k % m][1]  # 한 바퀴(m개) 안에서 k초 뒤에 먹을 음식
         k -= chunk
         prev = t

@@ -31,7 +31,7 @@ def solution(words, queries):
     for query in queries:
         length = len(query)
 
-        if query[0] == '?':  # '?'가 앞쪽이면 뒤집어서 접미사 문제를 접두사 문제로 바꾼다
+        if query[0] == '?':
             converted_query = query[::-1]
             target_words = reversed_words[length]
         else:

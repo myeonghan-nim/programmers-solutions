@@ -8,7 +8,7 @@ def solution(scores):
     max_peer_score = 0
     # 태도 점수가 같은 사람끼리는 서로 탈락시킬 수 없으므로 동료 평가 오름차순으로 정렬
     for attitude_score, peer_score in sorted(scores, key=lambda score: (-score[0], score[1])):
-        if peer_score < max_peer_score:  # 앞에 두 점수 모두 더 높은 사람이 존재 → 탈락
+        if peer_score < max_peer_score:
             if attitude_score == target_attitude_score and peer_score == target_peer_score:
                 return -1  # 완호와 같은 점수가 탈락했다면 완호도 탈락
             continue

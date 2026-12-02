@@ -11,4 +11,4 @@ def solution(triangle):
             dp[i][j] = max(dp[i - 1][j - 1], dp[i - 1][j]) + triangle[i][j]
         dp[i][i] = dp[i - 1][i - 1] + triangle[i][i]
 
-    return max(dp[n - 1])  # 바닥 행에서 가장 큰 값
+    return max(dp[n - 1])

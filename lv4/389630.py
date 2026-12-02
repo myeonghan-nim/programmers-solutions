@@ -65,7 +65,7 @@ def solution(visible, hidden, k):
         best = None
         idx = 0
         for e in range(even_mask_count):
-            even_cost = k * bin(e).count("1")  # 행 뒤집기 비용
+            even_cost = k * bin(e).count("1")
             for o in range(odd_mask_count):
                 value = scores[idx] - even_cost - k * bin(o).count("1")
                 if best is None or value > best:

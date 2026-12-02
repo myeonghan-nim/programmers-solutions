@@ -8,10 +8,10 @@ def solution(a, b):
     i, j = 0, 0
     count = 0
     while i < n and j < n:
-        if a[i] < b[j]:  # 이길 수 있으면 승점 1
+        if a[i] < b[j]:
             count += 1
             i += 1
             j += 1
-        else:  # 못 이기는 B는 버리고 더 큰 B로 시도
+        else:
             j += 1
     return count

@@ -4,4 +4,4 @@ def solution(x):
     while x > 0:
         digit_sum += x % 10
         x //= 10
-    return not (original % digit_sum)  # 나머지가 0이면 True
+    return not (original % digit_sum)

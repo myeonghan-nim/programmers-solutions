@@ -12,10 +12,10 @@ def solution(n, t, m, timetable):
             count += 1
             last_time = timetable[crew_idx]
             crew_idx += 1
-        if i == n - 1:  # 마지막 버스
+        if i == n - 1:
             if count < m:
                 return f'{bus_time // 60:02d}:{bus_time % 60:02d}'
             else:
-                last_time -= 1  # 만석: 마지막 탑승자보다 1분 먼저 줄 서기
+                last_time -= 1
                 return f'{last_time // 60:02d}:{last_time % 60:02d}'
         bus_time += t

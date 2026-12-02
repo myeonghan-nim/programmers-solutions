@@ -17,5 +17,5 @@ def solution(k, room_number):
     for room in room_number:
         empty = find(room)
         answer.append(empty)
-        parent[empty] = empty + 1  # 방금 찬 방의 다음 빈 방 후보는 바로 뒤 번호
+        parent[empty] = empty + 1
     return answer

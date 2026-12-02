@@ -5,7 +5,7 @@ def solution(n, computers):
     visited = [False] * n
     for i in range(n):
         if not visited[i]:
-            answer += 1  # 새 덩어리 발견
+            answer += 1
             stack = [i]
             visited[i] = True
             while stack:

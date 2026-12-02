@@ -12,7 +12,6 @@ def solution(n, m, x, y, r, c, k):
             next_x, next_y = current_x + dx, current_y + dy
             if 1 <= next_x <= n and 1 <= next_y <= m:
                 remaining_distance = abs(next_x - r) + abs(next_y - c)
-                # 이 칸으로 간 뒤에도 남은 걸음으로 도착지에 정확히 도달할 수 있어야 한다
                 if remaining_distance <= k - len(path) - 1 and (k - len(path) - 1 - remaining_distance) % 2 == 0:
                     path.append(direction)
                     current_x, current_y = next_x, next_y

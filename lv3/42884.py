@@ -5,7 +5,7 @@ def solution(routes):
     cnt = 0
     camera = -30001  # 아직 카메라 없음(가능한 최소 지점보다 작은 값)
     for route in routes:
-        if camera < route[0]:  # 마지막 카메라가 이 차의 구간 밖이면 새로 설치
+        if camera < route[0]:
             cnt += 1
             camera = route[1]
     return cnt

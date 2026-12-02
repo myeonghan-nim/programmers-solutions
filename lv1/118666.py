@@ -7,4 +7,4 @@ def solution(survey, choices):
             score[disagree] += 4 - choice
         else:
             score[agree] += choice - 4  # choice가 4(모르겠음)면 0점이 더해져 결과에 영향 없음
-    return "".join(min(pair, key=lambda t: (-score[t], t)) for pair in ("RT", "CF", "JM", "AN"))  # 점수 내림차순, 같으면 사전순
+    return "".join(min(pair, key=lambda t: (-score[t], t)) for pair in ("RT", "CF", "JM", "AN"))

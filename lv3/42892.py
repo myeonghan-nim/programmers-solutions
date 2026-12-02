@@ -19,7 +19,6 @@ def solution(nodeinfo):
         for node in nodes:
             left_child = None
 
-            # 새 노드보다 아래 레벨인 노드들은 새 노드의 왼쪽 서브 트리가 된다
             while stack and stack[-1].y < node.y:
                 left_child = stack.pop()
 

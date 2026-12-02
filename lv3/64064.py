@@ -12,7 +12,7 @@ def solution(user_id, banned_id):
         for mask in states:
             for i in cand:
                 bit = 1 << i
-                if mask & bit == 0:  # 아직 뽑히지 않은 사용자만 배정 가능
+                if mask & bit == 0:
                     next_states.add(mask | bit)
         states = next_states
 

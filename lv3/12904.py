@@ -15,7 +15,6 @@ def solution(s):
             # 대칭 위치의 결과를 재활용(단, 덮인 범위를 넘지는 못함)
             radius[i] = min(right - i, radius[mirror])
 
-        # 남은 부분은 직접 비교하며 반지름을 확장
         while i - radius[i] - 1 >= 0 and i + radius[i] + 1 < n and t[i - radius[i] - 1] == t[i + radius[i] + 1]:
             radius[i] += 1
 

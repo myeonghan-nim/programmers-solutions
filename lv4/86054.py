@@ -41,7 +41,7 @@ def _count_cases(a, offset, length):
                 break
 
             merge_count += 1
-            cell_sum *= 2  # 같은 합 두 세포를 합치면 합이 2배
+            cell_sum *= 2
             cell_start = prefix_to_boundary[prefix_sum - cell_sum]
             ways += dp[cell_start]
 

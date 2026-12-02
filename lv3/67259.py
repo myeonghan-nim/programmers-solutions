@@ -25,7 +25,7 @@ def solution(board):
                 continue
 
             next_cost = cost + 100
-            if prev_direction != -1 and prev_direction != direction:  # 방향이 꺾이면 코너 발생
+            if prev_direction != -1 and prev_direction != direction:
                 next_cost += 500
 
             if next_cost < costs[nr][nc][direction]:

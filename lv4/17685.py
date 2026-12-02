@@ -14,7 +14,7 @@ def solution(words):
         node = root
         for i, ch in enumerate(w, 1):
             cnt, child = node[ch]
-            if cnt == 1:  # 여기까지 입력하면 이 단어 하나로 확정된다
+            if cnt == 1:
                 total += i
                 break
             node = child

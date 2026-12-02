@@ -17,10 +17,9 @@ def solution(info, edges):
             next_sheep = sheep + (info[node] == 0)
             next_wolf = wolf + (info[node] == 1)
 
-            if next_wolf >= next_sheep:  # 양이 다 잡아먹히는 선택은 가지치기
+            if next_wolf >= next_sheep:
                 continue
 
-            # 방문한 노드는 빼고 그 자식들을 새 후보로 넣는다
             next_candidates = candidates[:i] + candidates[i + 1:] + children[node]
             dfs(next_sheep, next_wolf, next_candidates)
 

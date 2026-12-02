@@ -7,5 +7,5 @@ def solution(cards1, cards2, goal):
         elif card2 < len(cards2) and word == cards2[card2]:
             card2 += 1
         else:
-            return "No"  # 두 뭉치의 다음 카드 어느 쪽과도 다르면 만들 수 없다
+            return "No"
     return "Yes"

@@ -14,7 +14,6 @@ def solution(board):
             return moves[(row, col)]
         for d_row, d_col in ((-1, 0), (1, 0), (0, -1), (0, 1)):
             next_row, next_col = row, col
-            # 다음 칸이 판 안이고 장애물이 아닌 동안 계속 미끄러진다
             while 0 <= next_row + d_row < row_count and 0 <= next_col + d_col < col_count and board[next_row + d_row][next_col + d_col] != "D":
                 next_row, next_col = next_row + d_row, next_col + d_col
             if (next_row, next_col) not in moves:
