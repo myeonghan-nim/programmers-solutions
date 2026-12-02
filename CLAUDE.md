@@ -8,12 +8,20 @@
 
 All user-facing text in Korean (reports, progress, questions, Bash descriptions). Re-check after context compaction, where English drift recurs. Code, paths, commands, identifiers stay as-is.
 
+## 보고와 문서 문체
+
+Report style: complete natural Korean sentences with tables and `-` lists; no walls of prose, no semicolon-chained or chopped fragments, no em dash, no Hanja shorthand (比). Only what matters, short. This holds for documents written into a repo (decision records, READMEs) too: state the decision, the numbers that decide it and the caveats once, and leave detail to the evidence file it cites.
+
 ## 풀이 문체
 
 1. 주석은 한국어로 쓴다. 함수 첫머리에 핵심 아이디어를 적고, 다음 줄에 `# 시간 복잡도: O(...)`를 따로 적고, 비자명한 줄에만 인라인 주석을 단다.
 2. 주석 한 줄은 180자까지로 보고, 180자 안이면 여러 줄로 쪼개지 않는다. 시간 복잡도를 따로 적는 줄이나 단계 나열처럼 읽기 쉽게 하려는 개행은 둔다. 짧게 끊긴 주석이 오히려 읽기 불편하다는 지적에서 나온 규칙이다.
 3. 코드 스멜(오타, 내장 이름 가림, 죽은 분기, 루프 변수가 남는 것을 이용한 트릭 등)은 고친다.
 4. 파이썬답지 않은 이름(`Atab`, 대문자 매개변수 `A, B`)은 snake_case로 고친다. 프로그래머스는 위치 인자로 채점하므로 매개변수 이름은 바꿔도 되지만, 개수와 순서는 유지하고 쓰지 않는 매개변수도 서명에 남긴다.
+
+주석에 무엇을 적을지는 아래 기준을 따른다.
+
+Comments: comment only what the code cannot show (reason, invariant, decision reference, risk). Never restate the code, repeat one sentence at several call sites, or state the same thing in two places. Before committing, list the added comment and docstring lines from the staged diff and delete those that fail this.
 
 ## 커밋
 
