@@ -1,3 +1,3 @@
 def solution(num_list, n):
-    # 슬라이스 [:n]으로 앞에서 n개까지만 담는다
+    # n번째 원소의 인덱스는 n - 1이고 슬라이스 끝은 포함되지 않으므로 [:n]이 정확히 n번째까지다
     return num_list[:n]

@@ -1,3 +1,3 @@
 def solution(num_list, n):
-    # 슬라이스 [::n]은 첫 원소부터 n칸 간격으로 원소를 골라낸다
+    # 첫 번째 원소부터 n개 간격이므로 시작은 비워 두고 간격만 n으로 준다
     return num_list[::n]

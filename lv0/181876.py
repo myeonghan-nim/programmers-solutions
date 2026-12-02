@@ -1,3 +1,3 @@
 def solution(my_string):
-    # lower()는 모든 알파벳을 소문자로 바꾼 새 문자열을 만든다
+    # lower는 알파벳이 아닌 글자나 이미 소문자인 글자는 건드리지 않으므로 글자 종류를 가려낼 필요가 없다
     return my_string.lower()

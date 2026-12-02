@@ -1,3 +1,3 @@
 def solution(n_str):
-    # lstrip("0")은 문자열 왼쪽에 연속으로 붙은 "0"들만 떼어 낸다
+    # 왼쪽의 0만 떼야 하므로 양쪽을 다 떼는 strip이나 모든 0을 지우는 replace가 아니라 lstrip을 쓴다. 가운데와 끝의 0은 그대로 남는다
     return n_str.lstrip("0")

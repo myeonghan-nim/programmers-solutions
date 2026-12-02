@@ -1,3 +1,3 @@
 def solution(n_str):
-    # int가 숫자로 된 문자열을 정수로 바꿔 준다
+    # 문자열 "10"과 수 10은 다른 값이라 그대로 돌려주면 틀리므로 int로 바꿔 돌려준다
     return int(n_str)

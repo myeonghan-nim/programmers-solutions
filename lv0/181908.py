@@ -1,3 +1,3 @@
 def solution(my_string, is_suffix):
-    # endswith는 문자열이 주어진 문자열로 끝나는지(접미사인지) 알려주므로 그 결과를 1/0으로 바꾼다
+    # 접미사는 문자열 맨 끝에 맞닿아 있어야 하므로 in이 아닌 endswith로 확인한다. is_suffix가 더 길면 저절로 False다
     return int(my_string.endswith(is_suffix))

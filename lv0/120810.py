@@ -1,3 +1,3 @@
 def solution(num1, num2):
-    # % 연산자는 나눗셈의 나머지를 구한다
+    # num2는 0보다 큰 수로 주어지므로 0으로 나누는 경우를 따로 막지 않아도 된다
     return num1 % num2

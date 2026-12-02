@@ -1,3 +1,3 @@
 def solution(start_num, end_num):
-    # range(시작, 끝-1, -1)은 시작부터 끝까지 1씩 줄어드는 수를 차례로 만든다
+    # range의 끝은 포함되지 않으므로 end_num까지 담으려면 한 칸 더 내려간 end_num - 1을 끝으로 준다
     return list(range(start_num, end_num - 1, -1))
