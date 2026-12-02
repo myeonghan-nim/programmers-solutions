@@ -1,3 +1,3 @@
 def solution(numbers):
-    # 리스트 컴프리헨션으로 각 원소를 2배한 새 리스트를 만든다
+    # 원소마다 같은 연산을 한 번씩 적용하는 문제라 컴프리헨션 한 줄로 충분하다
     return [n * 2 for n in numbers]

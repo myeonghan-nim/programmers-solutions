@@ -1,3 +1,3 @@
 def solution(todo_list, finished):
-    # zip으로 일과 완료 여부를 짝지어 아직 마치지 못한(false) 일만 순서대로 담는다
+    # 두 리스트의 같은 인덱스가 한 쌍이므로 zip으로 묶으면 인덱스를 직접 다루지 않아도 된다
     return [todo for todo, done in zip(todo_list, finished) if not done]

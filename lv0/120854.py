@@ -1,3 +1,3 @@
 def solution(strlist):
-    # 각 문자열의 길이를 len으로 재서 순서대로 리스트에 담는다
+    # 답의 i번째가 strlist의 i번째 문자열 길이여야 하므로 순서를 바꾸지 않고 차례로 길이를 잰다
     return [len(s) for s in strlist]

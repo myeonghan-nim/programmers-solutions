@@ -1,3 +1,3 @@
 def solution(a, b, flag):
-    # flag가 True면 두 수를 더하고 False면 뺀다
+    # flag가 참/거짓 값으로 들어오므로 == True와 비교하지 않고 조건으로 바로 쓴다
     return a + b if flag else a - b

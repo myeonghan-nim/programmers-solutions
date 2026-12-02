@@ -1,3 +1,3 @@
 def solution(my_string):
-    # 문자열에서 숫자 글자만 골라 정수로 바꾼 뒤 오름차순으로 정렬한다
+    # 연속한 숫자도 한 자리씩 따로 세는 문제라 글자 단위로 골라 정수로 바꾼다
     return sorted(int(c) for c in my_string if c.isdigit())

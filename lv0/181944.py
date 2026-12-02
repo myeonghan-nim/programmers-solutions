@@ -1,3 +1,3 @@
-# 2로 나눈 나머지가 0이면 짝수(even), 아니면 홀수(odd)라는 문장을 출력한다
+# print에 값을 쉼표로 나눠 넘기면 사이에 공백이 하나 들어가 "n is even" 꼴이 된다
 n = int(input())
 print(n, "is even" if n % 2 == 0 else "is odd")

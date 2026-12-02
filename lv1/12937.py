@@ -1,3 +1,3 @@
 def solution(num):
-    # 2로 나눈 나머지가 있으면 홀수(Odd), 없으면 짝수(Even)
+    # 파이썬의 %는 음수에서도 0 또는 1을 돌려주므로 num이 음수여도 같은 식으로 판별된다(0은 짝수)
     return "Odd" if num % 2 else "Even"

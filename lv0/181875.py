@@ -1,3 +1,3 @@
 def solution(str_arr):
-    # 홀수 인덱스 문자열은 대문자로, 짝수 인덱스 문자열은 소문자로 바꾼다
+    # 대소문자를 정하는 기준이 문자열 내용이 아니라 인덱스의 홀짝이므로 enumerate로 인덱스를 함께 꺼낸다
     return [s.upper() if i % 2 else s.lower() for i, s in enumerate(str_arr)]

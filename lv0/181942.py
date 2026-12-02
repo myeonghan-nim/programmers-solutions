@@ -1,3 +1,3 @@
 def solution(str1, str2):
-    # zip으로 두 문자열에서 같은 위치의 문자를 한 쌍씩 꺼내 번갈아 이어 붙인다
+    # 두 문자열의 길이가 같다고 주어지므로 zip으로 짝지어도 남는 글자가 없다
     return ''.join(a + b for a, b in zip(str1, str2))

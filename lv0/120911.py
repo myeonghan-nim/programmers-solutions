@@ -1,3 +1,3 @@
 def solution(my_string):
-    # lower로 모두 소문자로 바꾸고 sorted로 글자를 알파벳 순으로 정렬한 뒤 join으로 다시 문자열로 합친다
+    # 대문자는 소문자보다 문자 코드가 작아 그대로 정렬하면 앞에 몰리므로, 먼저 소문자로 바꾼 뒤 정렬한다
     return "".join(sorted(my_string.lower()))
