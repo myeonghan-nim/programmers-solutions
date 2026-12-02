@@ -24,14 +24,14 @@ build-backend = "setuptools.build_meta"
 
 [tool.ruff]
 line-length = 180
-target-version = "py39" # Adjust this to your Python version
+target-version = "py39"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "Q"]
 ignore = ["E203", "E501"] # E203: whitespace before ':', E501: line too long
 
 [tool.ruff.lint.isort]
-known-first-party = ["programmers_solutions"] # Replace with your actual package name if different
+known-first-party = ["programmers_solutions"]
 
 [tool.ruff.format]
 quote-style = "single"
