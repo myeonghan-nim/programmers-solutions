@@ -30,6 +30,11 @@ Comments: comment only what the code cannot show (reason, invariant, decision re
 
 One line `<type>: <message>` + `Co-Authored-By` trailer only. No body, no other footers; breaking change = `<type>!:`. Conventional Commits types; message in English, lowercase, imperative, readable without session context (no `R1`, `Phase 2`).
 
+## 채점 통과로 보는 기준
+
+사용자가 풀이에 아무 언급 없이 다음 문제로 넘어가면, 사용자가 직접 프로그래머스에 제출했고 통과했다는 뜻이다.
+따라서 그 앞 풀이는 채점 통과로 보고, 이후 보고에서 "채점은 돌려 보지 않았다"는 단서를 다시 달지 않는다.
+
 ## 남은 문제를 세는 기준
 
 모든 레벨(0부터 5까지)을 포함하되, Python(python3)으로 제출할 수 있는 문제만 센다.
