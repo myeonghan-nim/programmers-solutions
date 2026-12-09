@@ -5,10 +5,7 @@ description = "My Programmers solutions in Python"
 authors = [
     { email = "hannim0828@gmail.com" }
 ]
-dependencies = [
-    "uv",
-    "ruff",
-]
+dependencies = []
 requires-python = ">=3.9"
 readme = "README.md"
 license = { text = "MIT" }
@@ -18,22 +15,20 @@ keywords = ["programmers", "python", "algorithms"]
 Homepage = "https://github.com/myeonghan-nim/programmers-solutions"
 Repository = "https://github.com/myeonghan-nim/programmers-solutions"
 
-[build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
-
 [tool.ruff]
 line-length = 180
 target-version = "py39"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "Q"]
+select = ["E", "F", "I", "B"]
 ignore = ["E203", "E501"] # E203: whitespace before ':', E501: line too long
 
-[tool.ruff.lint.isort]
-known-first-party = ["programmers_solutions"]
-
 [tool.ruff.format]
-quote-style = "single"
+quote-style = "preserve"
 indent-style = "space"
 line-ending = "auto"
+
+[dependency-groups]
+dev = [
+    "ruff==0.15.10",
+]
