@@ -3,7 +3,7 @@ def solution(a, b, c):
     score = a + b + c
     kinds = len({a, b, c})
     if kinds <= 2:
-        score *= a ** 2 + b ** 2 + c ** 2
+        score *= a**2 + b**2 + c**2
     if kinds == 1:
-        score *= a ** 3 + b ** 3 + c ** 3
+        score *= a**3 + b**3 + c**3
     return score

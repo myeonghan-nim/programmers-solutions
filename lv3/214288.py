@@ -24,8 +24,5 @@ def solution(k, n, reqs):
     best = [0] + [float("inf")] * n  # best[used]: 지금까지 본 유형들에 멘토를 정확히 used명 썼을 때의 최소 대기 시간
     for requests in requests_by_type:
         waits = [total_wait(requests, mentors) for mentors in range(1, max_mentors + 1)]
-        best = [
-            min((best[used - mentors] + waits[mentors - 1] for mentors in range(1, min(used, max_mentors) + 1)), default=float("inf"))
-            for used in range(n + 1)
-        ]
+        best = [min((best[used - mentors] + waits[mentors - 1] for mentors in range(1, min(used, max_mentors) + 1)), default=float("inf")) for used in range(n + 1)]
     return best[n]  # 멘토가 늘어서 대기 시간이 길어지는 일은 없으므로 n명을 모두 쓴 경우가 최소다.

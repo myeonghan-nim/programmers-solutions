@@ -5,7 +5,7 @@ def solution(numbers):
         if len(bits) == 1:
             return True
         mid = len(bits) // 2
-        left, right = bits[:mid], bits[mid + 1:]
+        left, right = bits[:mid], bits[mid + 1 :]
         if bits[mid] == "0":
             return "1" not in left and "1" not in right
         return is_valid(left) and is_valid(right)

@@ -1,3 +1,3 @@
-def solution(int_strs, k, s, l):
+def solution(int_strs, k, start, length):
     # 잘라 낸 값을 비교에도 쓰고 결과에도 담아야 하므로 := 로 한 번만 계산해 이름을 붙인다
-    return [n for x in int_strs if (n := int(x[s:s + l])) > k]
+    return [n for x in int_strs if (n := int(x[start : start + length])) > k]

@@ -20,7 +20,7 @@ def solution(info, edges):
             if next_wolf >= next_sheep:
                 continue
 
-            next_candidates = candidates[:i] + candidates[i + 1:] + children[node]
+            next_candidates = candidates[:i] + candidates[i + 1 :] + children[node]
             dfs(next_sheep, next_wolf, next_candidates)
 
     dfs(1, 0, children[0])  # 루트(0번)에는 항상 양이 있으므로 양 1마리로 시작
