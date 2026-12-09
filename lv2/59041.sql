@@ -1,3 +1,4 @@
+-- 이름 없는 동물을 빼고 이름으로 묶은 뒤, HAVING으로 두 번 이상 쓰인 이름만 남긴다
 SELECT NAME, COUNT(*) AS COUNT
 FROM ANIMAL_INS
 WHERE NAME IS NOT NULL

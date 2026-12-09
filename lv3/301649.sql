@@ -1,3 +1,4 @@
+-- NTILE(4)로 군체 크기 내림차순으로 개체를 네 묶음으로 나누고 묶음 번호를 등급 이름으로 바꾼다
 SELECT ID,
 CASE NTILE(4) OVER (ORDER BY SIZE_OF_COLONY DESC)
     WHEN 1 THEN 'CRITICAL'

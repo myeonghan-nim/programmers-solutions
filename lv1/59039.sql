@@ -1,3 +1,4 @@
+-- 이름이 없는 동물은 NAME이 NULL이므로 = 대신 IS NULL로 비교해야 한다
 SELECT ANIMAL_ID
 FROM ANIMAL_INS
 WHERE NAME IS NULL

@@ -1,3 +1,4 @@
+-- 12세 이하 여자 환자를 고르고, 전화번호가 없으면 IFNULL로 'NONE'을 보여 준다
 SELECT PT_NAME, PT_NO, GEND_CD, AGE, IFNULL(TLNO, 'NONE') AS TLNO
 FROM PATIENT
 WHERE AGE <= 12

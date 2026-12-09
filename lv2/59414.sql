@@ -1,3 +1,4 @@
+-- DATE_FORMAT으로 시각을 빼고 날짜 부분만 '%Y-%m-%d' 형식으로 보여 준다
 SELECT ANIMAL_ID, NAME, DATE_FORMAT(DATETIME, '%Y-%m-%d') AS '날짜'
 FROM ANIMAL_INS
 ORDER BY ANIMAL_ID ASC

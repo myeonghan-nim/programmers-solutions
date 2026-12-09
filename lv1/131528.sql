@@ -1,3 +1,4 @@
+-- 나이 정보가 없는 회원은 AGE가 NULL인 행이므로 그 수를 센다
 SELECT COUNT(*) AS USERS
 FROM USER_INFO
 WHERE AGE IS NULL

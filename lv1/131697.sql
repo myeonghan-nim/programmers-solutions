@@ -1,2 +1,3 @@
+-- 가장 비싼 상품의 가격은 PRICE의 최댓값이다
 SELECT MAX(PRICE) AS MAX_PRICE
 FROM PRODUCT

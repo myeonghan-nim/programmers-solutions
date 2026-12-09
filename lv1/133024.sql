@@ -1,3 +1,4 @@
+-- 총주문량이 많은 맛부터 정렬하고, 같으면 출하 번호 순으로 정렬한다
 SELECT FLAVOR
 FROM FIRST_HALF
 ORDER BY TOTAL_ORDER DESC, SHIPMENT_ID

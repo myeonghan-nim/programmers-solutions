@@ -1,3 +1,4 @@
+-- 길이 내림차순, 같으면 ID 순으로 정렬해 앞의 10개를 고른다
 SELECT ID, LENGTH
 FROM FISH_INFO
 ORDER BY LENGTH DESC, ID

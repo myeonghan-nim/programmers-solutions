@@ -1,3 +1,4 @@
+-- 가장 비싼 가격을 서브쿼리로 구해 그 가격과 같은 제품을 고르면 가격이 같은 제품이 여럿이어도 모두 나온다
 SELECT PRODUCT_ID, PRODUCT_NAME, PRODUCT_CD, CATEGORY, PRICE
 FROM FOOD_PRODUCT
 WHERE PRICE = (SELECT MAX(PRICE) FROM FOOD_PRODUCT)

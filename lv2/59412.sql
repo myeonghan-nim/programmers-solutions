@@ -1,3 +1,4 @@
+-- 입양 시각에서 시(hour)만 뽑아 9시부터 19시까지 시간대별로 입양 건수를 센다
 SELECT HOUR(DATETIME) AS HOUR, COUNT(*) AS COUNT
 FROM ANIMAL_OUTS
 WHERE HOUR(DATETIME) BETWEEN 9 AND 19

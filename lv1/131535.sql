@@ -1,3 +1,4 @@
+-- 2021년에 가입했고 나이가 20세 이상 29세 이하인 회원 수를 센다
 SELECT COUNT(*) AS USERS
 FROM USER_INFO
 WHERE YEAR(JOINED) = 2021

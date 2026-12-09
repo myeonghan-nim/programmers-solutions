@@ -1,3 +1,4 @@
+-- 보호 시작 때 상태가 'Sick'인 동물만 남겨 아이디 순으로 정렬한다
 SELECT ANIMAL_ID, NAME
 FROM ANIMAL_INS
 WHERE INTAKE_CONDITION = 'Sick'

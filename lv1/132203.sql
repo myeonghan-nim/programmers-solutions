@@ -1,3 +1,4 @@
+-- 흉부외과(CS)와 일반외과(GS) 의사를 IN으로 고르고 고용일 내림차순, 이름 순으로 정렬한다
 SELECT DR_NAME, DR_ID, MCDP_CD, DATE_FORMAT(HIRE_YMD, '%Y-%m-%d') AS HIRE_YMD
 FROM DOCTOR
 WHERE MCDP_CD IN ('CS', 'GS')

@@ -1,3 +1,4 @@
+-- 길이가 10cm 이하인 물고기는 LENGTH가 NULL로 기록되므로 그 행 수를 센다
 SELECT COUNT(*) AS FISH_COUNT
 FROM FISH_INFO
 WHERE LENGTH IS NULL

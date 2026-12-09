@@ -1,3 +1,4 @@
+-- 출고일이 없으면 출고미정, 5월 1일 이하면 출고완료, 그 뒤면 출고대기로 CASE에서 위부터 차례로 판정한다
 SELECT ORDER_ID, PRODUCT_ID, DATE_FORMAT(OUT_DATE, '%Y-%m-%d') AS OUT_DATE,
        CASE
            WHEN OUT_DATE IS NULL THEN '출고미정'

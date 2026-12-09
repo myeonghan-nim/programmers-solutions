@@ -1,3 +1,4 @@
+-- 옵션 문자열에 '네비게이션'이 들어 있는 차를 LIKE로 찾는다
 SELECT CAR_ID, CAR_TYPE, DAILY_FEE, OPTIONS
 FROM CAR_RENTAL_COMPANY_CAR
 WHERE OPTIONS LIKE '%네비게이션%'

@@ -1,3 +1,4 @@
+-- 상반기 주문 표와 성분 표를 맛으로 이어, 주문량 3,000 초과이면서 과일 베이스인 맛을 고른다
 SELECT F.FLAVOR
 FROM FIRST_HALF F
 JOIN ICECREAM_INFO I ON F.FLAVOR = I.FLAVOR

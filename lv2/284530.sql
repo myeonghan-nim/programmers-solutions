@@ -1,3 +1,4 @@
+-- 수원의 측정값을 연도별로 평균 내고, 열 이름에 점이 들어간 PM2.5는 백틱으로 감싼다
 SELECT YEAR(YM) AS YEAR, ROUND(AVG(PM_VAL1), 2) AS PM10, ROUND(AVG(PM_VAL2), 2) AS `PM2.5`
 FROM AIR_POLLUTION
 WHERE LOCATION2 = '수원'

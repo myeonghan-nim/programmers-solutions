@@ -1,3 +1,4 @@
+-- 종류별 최대 길이를 서브쿼리로 구하고, (종류, 길이) 쌍이 그 결과와 같은 물고기를 고른다
 SELECT I.ID, N.FISH_NAME, I.LENGTH
 FROM FISH_INFO I
 JOIN FISH_NAME_INFO N ON N.FISH_TYPE = I.FISH_TYPE

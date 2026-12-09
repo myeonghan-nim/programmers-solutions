@@ -1,3 +1,4 @@
+-- 상태가 'Aged'가 아닌 동물을 고르면 젊은 동물만 남는다
 SELECT ANIMAL_ID, NAME
 FROM ANIMAL_INS
 WHERE INTAKE_CONDITION != 'Aged'

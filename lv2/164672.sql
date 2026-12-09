@@ -1,3 +1,4 @@
+-- 2022년 10월 5일에 등록된 글만 남기고 거래 상태 코드를 CASE로 한글 문구로 바꾼다
 SELECT BOARD_ID, WRITER_ID, TITLE, PRICE,
 CASE STATUS
     WHEN 'SALE' THEN '판매중'

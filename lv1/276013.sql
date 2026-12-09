@@ -1,3 +1,4 @@
+-- 기술 칸 세 개 중 하나에 'Python'이 있는지를 'Python' IN (SKILL_1, SKILL_2, SKILL_3)로 한 번에 확인한다
 SELECT ID, EMAIL, FIRST_NAME, LAST_NAME
 FROM DEVELOPER_INFOS
 WHERE 'Python' IN (SKILL_1, SKILL_2, SKILL_3)

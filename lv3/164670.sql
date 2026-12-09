@@ -1,3 +1,4 @@
+-- 글을 세 번 이상 쓴 회원을 서브쿼리로 고르고, 주소는 공백으로, 전화번호는 3, 4, 4자리로 잘라 하이픈으로 잇는다
 SELECT USER_ID, NICKNAME, CONCAT_WS(' ', CITY, STREET_ADDRESS1, STREET_ADDRESS2) AS 전체주소,
        CONCAT_WS('-', SUBSTR(TLNO, 1, 3), SUBSTR(TLNO, 4, 4), SUBSTR(TLNO, 8)) AS 전화번호
 FROM USED_GOODS_USER

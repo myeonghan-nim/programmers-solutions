@@ -1,3 +1,4 @@
+-- 물고기 표와 이름 표를 종류로 이어 물고기 이름별로 잡은 수를 센다
 SELECT COUNT(*) AS FISH_COUNT, N.FISH_NAME
 FROM FISH_INFO I
 JOIN FISH_NAME_INFO N ON I.FISH_TYPE = N.FISH_TYPE

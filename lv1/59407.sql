@@ -1,3 +1,4 @@
+-- 이름이 있는 동물만 IS NOT NULL로 골라 아이디 순으로 정렬한다
 SELECT ANIMAL_ID
 FROM ANIMAL_INS
 WHERE NAME IS NOT NULL

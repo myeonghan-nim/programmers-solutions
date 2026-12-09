@@ -1,3 +1,4 @@
+-- ITEM_INFO를 부모(P)와 자식(C) 두 역할로 붙여, 부모의 희귀도가 RARE인 자식 아이템을 고른다
 SELECT C.ITEM_ID, C.ITEM_NAME, C.RARITY
 FROM ITEM_TREE T
 JOIN ITEM_INFO P ON T.PARENT_ITEM_ID = P.ITEM_ID

@@ -1,2 +1,3 @@
+-- 가장 긴 길이를 MAX로 구해 'cm'를 붙인다
 SELECT CONCAT(MAX(LENGTH), 'cm') AS MAX_LENGTH
 FROM FISH_INFO

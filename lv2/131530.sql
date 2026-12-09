@@ -1,3 +1,4 @@
+-- 가격을 만 원 단위로 내림하면 가격대의 시작 값이 되고, 그 값으로 묶어 상품 수를 센다
 SELECT FLOOR(PRICE / 10000) * 10000 AS PRICE_GROUP, COUNT(*) AS PRODUCTS
 FROM PRODUCT
 GROUP BY PRICE_GROUP

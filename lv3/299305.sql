@@ -1,3 +1,4 @@
+-- 개체를 부모(P)와 자식(C) 두 역할로 붙이고, 자식이 없는 개체도 남도록 LEFT JOIN한 뒤 자식 수를 센다
 SELECT P.ID, COUNT(C.ID) AS CHILD_COUNT
 FROM ECOLI_DATA P
 LEFT JOIN ECOLI_DATA C ON C.PARENT_ID = P.ID

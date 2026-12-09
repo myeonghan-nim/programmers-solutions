@@ -1,3 +1,4 @@
+-- 자식 형질과 부모 형질을 AND한 값이 부모 형질과 같으면 부모의 형질을 모두 가진 것이다
 SELECT C.ID, C.GENOTYPE, P.GENOTYPE AS PARENT_GENOTYPE
 FROM ECOLI_DATA C
 JOIN ECOLI_DATA P ON C.PARENT_ID = P.ID

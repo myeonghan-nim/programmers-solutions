@@ -1,3 +1,4 @@
+-- Python과 C#의 코드를 더해 비트 마스크를 만들고, 개발자의 SKILL_CODE와 AND한 값이 0이 아니면 둘 중 하나를 가진 것이다
 SELECT ID, EMAIL, FIRST_NAME, LAST_NAME
 FROM DEVELOPERS
 WHERE (SKILL_CODE & (SELECT SUM(CODE) FROM SKILLCODES WHERE NAME IN ('Python', 'C#'))) > 0

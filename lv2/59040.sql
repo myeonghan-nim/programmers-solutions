@@ -1,3 +1,4 @@
+-- 동물 종류로 묶어 종류마다 몇 마리인지 센다
 SELECT ANIMAL_TYPE, COUNT(*) AS count
 FROM ANIMAL_INS
 GROUP BY ANIMAL_TYPE

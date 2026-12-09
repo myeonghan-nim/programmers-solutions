@@ -1,3 +1,4 @@
+-- 같은 회원과 같은 상품 쌍으로 묶은 뒤 두 번 이상 나온 쌍만 남기면 재구매 기록이다
 SELECT USER_ID, PRODUCT_ID
 FROM ONLINE_SALE
 GROUP BY USER_ID, PRODUCT_ID

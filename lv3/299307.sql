@@ -1,3 +1,4 @@
+-- 군체 크기를 CASE에서 작은 기준부터 비교해 LOW, MEDIUM, HIGH로 나눈다
 SELECT ID,
 CASE
     WHEN SIZE_OF_COLONY <= 100 THEN 'LOW'
