@@ -14,26 +14,30 @@ Report style: complete natural Korean sentences with tables and `-` lists; no wa
 
 ## 풀이 문체
 
-1. 주석은 한국어로 쓴다. 함수 첫머리에 핵심 아이디어를 적고, 다음 줄에 `# 시간 복잡도: O(...)`를 따로 적고, 비자명한 줄에만 인라인 주석을 단다.
+1. 주석은 한국어로 쓴다. 함수 첫머리에 핵심 아이디어를 적고, 다음 줄에 `# 시간 복잡도: O(...)`를 따로 적고, 비자명한 줄에만 인라인 주석을 단다. SQL 풀이는 첫 줄의 `--` 핵심 아이디어 주석만 둔다.
 2. 주석 한 줄은 180자까지로 보고, 180자 안이면 여러 줄로 쪼개지 않는다. 시간 복잡도를 따로 적는 줄이나 단계 나열처럼 읽기 쉽게 하려는 개행은 둔다. 짧게 끊긴 주석이 오히려 읽기 불편하다는 지적에서 나온 규칙이다.
-3. 코드 스멜(오타, 내장 이름 가림, 죽은 분기, 루프 변수가 남는 것을 이용한 트릭 등)은 고친다.
+3. 코드 스멜(오타, 내장 이름 가림, 죽은 분기, 루프 변수가 남는 것을 이용한 트릭 등)은 고치고, 더 빠른 최적해가 있으면 그것으로 바꾼다.
 4. 파이썬답지 않은 이름(`Atab`, 대문자 매개변수 `A, B`)은 snake_case로 고친다. 프로그래머스는 위치 인자로 채점하므로 매개변수 이름은 바꿔도 되지만, 개수와 순서는 유지하고 쓰지 않는 매개변수도 서명에 남긴다.
 
 주석에 무엇을 적을지는 아래 기준을 따른다.
+핵심 아이디어 줄과 시간 복잡도 줄은 이 기준에서도 그대로 두고, em dash는 주석에도 쓰지 않는다.
 
 Comments: comment only what the code cannot show (reason, invariant, decision reference, risk). Never restate the code, repeat one sentence at several call sites, or state the same thing in two places. Before committing, list the added comment and docstring lines from the staged diff and delete those that fail this.
 
 ## 커밋
 
-커밋은 의미 단위(fix, perf, refactor, docs)로 나눈다.
+커밋은 의미 단위(feat, fix, perf, refactor, style, build, docs)로 나누고, 새 풀이는 `feat: add <문제 번호> solution`으로 쓴다.
+커밋과 푸시는 사용자가 명시적으로 요청할 때만 하고, 요청이 없으면 커밋할지 묻지도 않는다.
 메시지 형식은 아래와 같다.
 
 One line `<type>: <message>` + `Co-Authored-By` trailer only. No body, no other footers; breaking change = `<type>!:`. Conventional Commits types; message in English, lowercase, imperative, readable without session context (no `R1`, `Phase 2`).
 
-## 채점 통과로 보는 기준
+## 검증
 
 사용자가 풀이에 아무 언급 없이 다음 문제로 넘어가면, 사용자가 직접 프로그래머스에 제출했고 통과했다는 뜻이다.
 따라서 그 앞 풀이는 채점 통과로 보고, 이후 보고에서 "채점은 돌려 보지 않았다"는 단서를 다시 달지 않는다.
+기존 풀이의 로직을 바꿀 때는 저장소 밖 임시 폴더의 브루트포스 비교로 결과가 같은지 확인한 뒤 커밋한다.
+커밋 전에 `uv run ruff check .`와 `uv run ruff format .`를 돌린다.
 
 ## 남은 문제를 세는 기준
 
