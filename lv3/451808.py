@@ -17,5 +17,5 @@ def solution(n, submit):
         response = submit(int(guess))
         answer = int(response[0]), int(response[3])
         candidates = [secret for secret in candidates if clue(guess, secret) == answer]
-        guess = min(candidates, key=lambda guess: max(Counter(clue(guess, secret) for secret in candidates).values()))
+        guess = min(candidates, key=lambda option: max(Counter(clue(option, secret) for secret in candidates).values()))
     return int(candidates[0])

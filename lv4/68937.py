@@ -53,16 +53,14 @@ def solution(n, edges):
     ans = 0
     for v in order:
         b1 = b2 = b3 = 0
-        deg = 0
         for w in adj[v]:
             d = up[v] if w == parent[v] else down[w] + 1
-            deg += 1
             if d > b1:
                 b1, b2, b3 = d, b1, b2
             elif d > b2:
                 b2, b3 = d, b2
             elif d > b3:
                 b3 = d
-        if deg >= 2 and b1 + b3 > ans:
+        if len(adj[v]) >= 2 and b1 + b3 > ans:
             ans = b1 + b3
     return ans

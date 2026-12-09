@@ -5,9 +5,8 @@ def solution(s):
     for char in s:
         if char == "(":
             left += 1
+        elif left == 0:
+            return False
         else:
-            if left < 1:
-                return False
-            else:
-                left -= 1
-    return not bool(left)  # 끝까지 봤을 때 '('가 남지 않아야 올바른 괄호
+            left -= 1
+    return left == 0  # 끝까지 봤을 때 '('가 남지 않아야 올바른 괄호

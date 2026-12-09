@@ -24,5 +24,3 @@ def solution(n, works):
         answer += (cnt - r) * base**2
         answer += sum(w * w for w in works[i + 1 : -1])  # 아직 깎지 않은 나머지 작업들
         return answer
-
-    return 0

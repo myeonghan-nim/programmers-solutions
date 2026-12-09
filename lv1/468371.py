@@ -6,8 +6,8 @@ def solution(signals):
     # 시간 복잡도: O(L / P * Y * n), P와 Y는 주기가 가장 긴 신호등의 주기와 노란불 지속 시간
     periods = [sum(signal) for signal in signals]
     total = lcm(*periods)
-    g, y, _ = max(signals, key=sum)
-    for base in range(0, total, g + y + _):
+    g, y, r = max(signals, key=sum)
+    for base in range(0, total, g + y + r):
         for t in range(base + g + 1, base + g + y + 1):
             if all(gi <= (t - 1) % p < gi + yi for (gi, yi, _), p in zip(signals, periods)):  # 시각 t는 주기 안에서 (t - 1) % p 번째 초이고, g ~ g + y - 1 번째 초가 노란불이다
                 return t
