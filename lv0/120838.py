@@ -30,4 +30,5 @@ MORSE = {
 
 def solution(letter):
     # 모스부호가 공백 하나로 구분되어 있으므로 공백으로 나눈 조각 하나가 그대로 글자 하나에 대응한다
+    # 시간 복잡도: O(n), n은 letter의 길이
     return "".join(MORSE[code] for code in letter.split())
