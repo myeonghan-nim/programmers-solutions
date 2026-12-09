@@ -1,10 +1,17 @@
 def solution(n, w, num):
-    # num이 있는 열에서 num 위로 쌓인 층 수를 세면 꺼내야 하는 개수다. 맨 위층만 덜 찼을 수 있어, 그 층의 마지막 상자가 num의 열까지 왔는지만 따로 본다
-    # 시간 복잡도: O(1)
-    def column(box):  # 0부터 센 상자 번호의 열. 홀수 층은 오른쪽에서 왼쪽으로 놓는다
-        return w - 1 - box % w if box // w % 2 else box % w
+    # 상자를 쌓는 규칙 그대로 각 열(세로줄)에 상자를 쌓아 보고, num 상자가 있는 열의 맨 위에서부터 num까지 세면 꺼내야 하는 개수다
+    # 시간 복잡도: O(n)
+    box_map = {k: [] for k in range(w)}  # 열 번호 -> 아래부터 쌓인 상자 번호(0부터 셈)
+    for i in range(n):
+        if (i // w) % 2:  # i // w 는 층 번호. 홀수 층은 오른쪽에서 왼쪽으로 놓는다
+            box_map[w - 1 - (i % w)].append(i)
+        else:
+            box_map[i % w].append(i)
 
-    floor, last_floor = (num - 1) // w, (n - 1) // w
-    col, last_col = column(num - 1), column(n - 1)
-    reached = col >= last_col if last_floor % 2 else col <= last_col
-    return last_floor - floor + reached
+    for k in box_map:
+        idx = 1
+        for v in box_map[k][::-1]:
+            if v == num - 1:
+                return idx
+            idx += 1
+    return -1
