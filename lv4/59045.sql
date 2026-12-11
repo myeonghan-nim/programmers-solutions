@@ -1,0 +1,7 @@
+-- 들어올 때는 성별 문자열이 Intact로 시작하고, 나갈 때는 Neutered나 Spayed로 바뀐 동물을 고른다
+SELECT I.ANIMAL_ID, I.ANIMAL_TYPE, I.NAME
+FROM ANIMAL_INS I
+JOIN ANIMAL_OUTS O ON I.ANIMAL_ID = O.ANIMAL_ID
+WHERE I.SEX_UPON_INTAKE LIKE 'Intact%'
+    AND O.SEX_UPON_OUTCOME REGEXP 'Neutered|Spayed'
+ORDER BY I.ANIMAL_ID
