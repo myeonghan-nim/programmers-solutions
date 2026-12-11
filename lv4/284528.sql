@@ -1,0 +1,21 @@
+-- 사원별 상·하반기 점수 평균을 구하고, 그 평균으로 등급과 연봉 대비 성과금 비율을 CASE로 정한다
+SELECT E.EMP_NO, E.EMP_NAME,
+    CASE
+        WHEN G.AVG_SCORE >= 96 THEN 'S'
+        WHEN G.AVG_SCORE >= 90 THEN 'A'
+        WHEN G.AVG_SCORE >= 80 THEN 'B'
+        ELSE 'C'
+    END AS GRADE,
+    E.SAL * CASE
+        WHEN G.AVG_SCORE >= 96 THEN 0.2
+        WHEN G.AVG_SCORE >= 90 THEN 0.15
+        WHEN G.AVG_SCORE >= 80 THEN 0.1
+        ELSE 0
+    END AS BONUS
+FROM HR_EMPLOYEES E
+JOIN (
+    SELECT EMP_NO, AVG(SCORE) AS AVG_SCORE
+    FROM HR_GRADE
+    GROUP BY EMP_NO
+) G ON E.EMP_NO = G.EMP_NO
+ORDER BY E.EMP_NO
