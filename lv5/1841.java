@@ -4,7 +4,7 @@ class Solution {
     public int solution(int n, int[][] triangle, int[][] v) {
         // 내부가 비려면 모든 핀이 세 볼록 주머니(고무줄과 변 사이)에 들어가고, 두 주머니는 공유 꼭짓점을 지나는 직선으로 갈리므로 A·B·C에서 각도 순으로 세운 핀 순서를 자르는 가장 작은 위치 (a, b, c)를 센다.
         // 시간 복잡도: O(n²)
-        n = v.length;  // 채점 데이터의 n이 실제 핀 개수와 다를 수 있어 배열 길이를 쓴다
+        n = v.length;
         long[] a = toLong(triangle[0]), b = toLong(triangle[1]), c = toLong(triangle[2]);
         long[][] pins = new long[n][];
         for (int i = 0; i < n; i++) {
