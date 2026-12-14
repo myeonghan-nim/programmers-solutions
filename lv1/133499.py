@@ -7,6 +7,6 @@ def solution(babbling):
         if any(s * 2 in word for s in sounds):
             continue
         for s in sounds:
-            word = word.replace(s, " ")
+            word = word.replace(s, " ")  # 빈 문자열로 지우면 앞뒤 글자가 붙어 없던 발음이 생길 수 있어 공백으로 바꾼다
         answer += word.strip() == ""
     return answer

@@ -61,6 +61,6 @@ def solution(n, edges):
                 b2, b3 = d, b2
             elif d > b3:
                 b3 = d
-        if len(adj[v]) >= 2 and b1 + b3 > ans:
+        if len(adj[v]) >= 2 and b1 + b3 > ans:  # 잎은 두 점이 같은 가지에 있어야 해서 가운데 점이 될 수 없다
             ans = b1 + b3
     return ans

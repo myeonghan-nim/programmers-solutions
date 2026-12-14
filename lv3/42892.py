@@ -22,7 +22,7 @@ def solution(nodeinfo):
                 left_child = stack.pop()
 
             if stack:
-                stack[-1].right = node  # 기존 오른쪽 자식은 위에서 새로 연결됨
+                stack[-1].right = node  # 기존 오른쪽 자식은 while에서 left_child로 꺼냈고, 아래에서 새 노드의 왼쪽 자식이 된다
             if left_child:
                 node.left = left_child
 

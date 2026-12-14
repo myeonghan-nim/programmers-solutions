@@ -8,7 +8,7 @@ public class Solution {
     public String solution(String sentence) {
         // 문구를 단어 구간으로 나누는 DP다. 기호는 한 단어에만 쓰이므로 구간은 안에 든 기호의 모든 등장을 품어야 하고, 구간의 첫 글자에 따라 후보가 정해진다.
         // 소문자 y로 시작하면 y의 마지막 등장까지(규칙 2), 대문자로 시작하면 대문자만 이어진 구간이거나 다음 기호 x의 마지막 등장 바로 뒤 대문자까지(규칙 1)다.
-        // 시간 복잡도: O(n^2)
+        // 시간 복잡도: O(n^3) (대문자만 이어진 구간에서는 후보 단어를 만들 때마다 substring으로 길이만큼 복사한다)
         s = sentence;
         int n = s.length();
         Arrays.fill(first, -1);

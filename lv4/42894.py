@@ -21,7 +21,7 @@ def solution(board):
             for c in range(min(cols), max(cols) + 1):
                 if board[r][c] == bid:
                     continue
-                # 다른 블록이 차지했거나(top[c] < r) 위가 막혀 검은 블록이 못 닿으면 불가
+                # 다른 블록이 차지했거나(board[r][c]) 위가 막혀(top[c] < r) 검은 블록이 못 닿으면 불가
                 if board[r][c] or top[c] < r:
                     return False
         return True

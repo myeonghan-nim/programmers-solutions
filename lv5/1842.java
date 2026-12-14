@@ -7,7 +7,7 @@ class Solution {
 
     public int[] solution(int n, int[][] point, int[][] query) {
         // u = x - y면 A 다음 B의 조건은 u_A = u_B - k_B, x_B - k_B < x_A < x_B다. S부터의 경로 수 f와 E까지의 g를 키별 펜윅 트리로 구하면, P 삭제는 전체 - f·g, Q 추가는 전체 + (앞 점 f 합)·(뒤 점 g 합)이다.
-        // 시간 복잡도: O(n log n)
+        // 시간 복잡도: O((n + q) log n) (q는 쿼리 수)
         n = point.length;  // 채점 데이터의 n이 실제 점 개수와 다를 수 있어 배열 길이를 쓴다
         long[] x = new long[n], y = new long[n], k = new long[n], u = new long[n];
         int start = 0, end = 0;

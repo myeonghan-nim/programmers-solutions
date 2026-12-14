@@ -22,10 +22,10 @@ def solution(play_time, adv_time, logs):
         total_time[start_sec] += 1
         total_time[end_sec] -= 1
 
-    for i in range(1, play_time):
+    for i in range(1, play_time):  # 초마다 시청자 수
         total_time[i] += total_time[i - 1]
 
-    for i in range(1, play_time):
+    for i in range(1, play_time):  # 0초부터 i초까지 누적 재생시간
         total_time[i] += total_time[i - 1]
 
     max_watch_time = total_time[adv_time - 1]

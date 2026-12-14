@@ -13,7 +13,7 @@ public class Solution {
 
     public string[] solution(string s, string[] query) {
         // 알파벳마다 "그 알파벳이 나오는 위치들"을 구간으로 나눠 각 구간에 노드 번호를 붙인다. 문자열 하나는 알파벳별로 노드 하나씩만 가지며, 합치기는 같은 알파벳 노드끼리 유니온 파인드로 묶는다.
-        // 시간 복잡도: O((n + 26q) log n) 분할 상환 (n은 s의 길이, q는 쿼리 수)
+        // 시간 복잡도: O(n + 26q(n + q)) (n은 s의 길이, q는 쿼리 수. 구간 목록의 Insert·RemoveRange와 5번 쿼리가 쿼리마다 구간과 문자열 수에 비례한다)
         this.s = s;
         positions = new List<int>[26];
         indexInLetter = new int[s.Length + 1];
