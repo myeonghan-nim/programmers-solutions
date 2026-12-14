@@ -5,7 +5,7 @@ def solution(n):
 
     a, b = 0, 1
     for bit in bin(n)[2:]:
-        c = (a * ((b << 1) - a)) % mod  # c = F(2m)
+        c = (a * (2 * b - a)) % mod  # c = F(2m)
         d = (a * a + b * b) % mod  # d = F(2m+1)
         if bit == "0":
             a, b = c, d

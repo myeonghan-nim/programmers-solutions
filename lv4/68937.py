@@ -30,7 +30,7 @@ def solution(n, edges):
             down[p] = down[v] + 1
 
     # up[w] = w에서 부모 쪽으로 올라갈 때의 최장 거리 = 1 + max(부모의 위쪽 거리, 부모의 다른 자식 중 최장 가지)
-    up = [-1] * (n + 1)
+    up = [0] * (n + 1)
     for v in order:
         m1 = m2 = 0  # 자식 방향 가지 길이의 1등/2등 (1등인 자식에게는 2등을 물려줌)
         arg1 = -1
@@ -42,7 +42,7 @@ def solution(n, edges):
                 m1, m2, arg1 = d, m1, w
             elif d > m2:
                 m2 = d
-        base = up[v] if up[v] > 0 else 0
+        base = up[v]
         for w in adj[v]:
             if w == parent[v]:
                 continue

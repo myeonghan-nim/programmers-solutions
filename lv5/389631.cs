@@ -52,7 +52,7 @@ public class Solution {
             int length1 = Math.Max(0, high1 - low1 + 1);
             int length2 = Math.Max(0, high2 - low2 + 1);
             int overlap = Math.Max(0, Math.Min(high1, high2) - Math.Max(low1, low2) + 1);
-            kinds += length1 > 0 && length2 > 0 ? length1 + length2 - overlap : length1 + length2;
+            kinds += length1 + length2 - overlap;  // 한쪽 길이가 0이면 overlap도 0이다
         }
         return kinds;
     }

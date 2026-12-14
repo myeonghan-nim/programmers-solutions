@@ -7,4 +7,4 @@ def solution(today, terms, privacies):
 
     months = {kind: int(month) for kind, month in (term.split() for term in terms)}
     now = to_days(today)
-    return [i for i, privacy in enumerate(privacies, 1) if to_days(privacy[:10]) + months[privacy[11:]] * 28 <= now]
+    return [i for i, (date, kind) in enumerate((privacy.split() for privacy in privacies), 1) if to_days(date) + months[kind] * 28 <= now]

@@ -13,8 +13,8 @@ public class Solution {
         var previous = new int[size];
         var next = new int[size];
         var setOf = new int[size];
-        var head = new int[n + q + 1];
-        var tail = new int[n + q + 1];
+        var head = new int[size];
+        var tail = new int[size];
         for (int v = 0; v < size; v++) {
             parent[v] = v;
             previous[v] = -1;

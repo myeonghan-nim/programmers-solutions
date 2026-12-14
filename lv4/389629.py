@@ -30,16 +30,16 @@ def solution(grid):
     visited = set()
 
     def walk(start):
-        # start에서 한 방향으로 사슬을 따라간다. 이미 본 삼각형과 다시 만나면 고리라는 뜻
+        # start에서 한 방향으로 사슬을 따라간다. 끝에 닿거나 이미 본 삼각형과 다시 만나면 멈춘다
         seq, cur, pv = [start], start, None
         visited.add(start)
         while True:
             nxts = [x for x in neighbors(cur) if x != pv]
             if not nxts:
-                return seq, False
+                return seq
             nxt = nxts[0]
             if nxt in visited:
-                return seq, True
+                return seq
             visited.add(nxt)
             seq.append(nxt)
             pv, cur = cur, nxt
@@ -61,10 +61,10 @@ def solution(grid):
     best = 0
     for t in tris:  # 끝점(이웃 1개 이하)에서 시작하는 사슬부터 처리
         if t not in visited and len(neighbors(t)) < 2:
-            seq, _ = walk(t)
+            seq = walk(t)
             best = max(best, longest([x[:2] for x in seq], False))
     for t in tris:  # 남은 삼각형은 전부 고리 위에 있음
         if t not in visited:
-            seq, _ = walk(t)
+            seq = walk(t)
             best = max(best, longest([x[:2] for x in seq], True))
     return best

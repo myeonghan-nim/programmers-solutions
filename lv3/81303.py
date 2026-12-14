@@ -8,10 +8,10 @@ def solution(n, k, cmd):
 
     current = k
     deleted = []
-    for c in cmd:
-        op = c[0]
+    for command in cmd:
+        op = command[0]
         if op == 'D':
-            for _ in range(int(c[2:])):
+            for _ in range(int(command[2:])):
                 current = next_row[current]
         elif op == 'C':
             answer[current] = 'X'
@@ -28,7 +28,7 @@ def solution(n, k, cmd):
             else:
                 current = prev_idx  # 마지막 행을 지웠으면 바로 윗 행을 선택
         elif op == 'U':
-            for _ in range(int(c[2:])):
+            for _ in range(int(command[2:])):
                 current = prev_row[current]
         else:  # Z: 가장 최근에 삭제된 행 복구 (선택된 행은 그대로)
             restored = deleted.pop()

@@ -7,7 +7,7 @@ def solution(n, stages):
     remaining, counter = len(stages), Counter(stages)  # counter: 스테이지별로 멈춘 사람 수
     failure_rate = {}
     for stage in range(1, n + 1):
-        count = counter.get(stage, 0)
+        count = counter[stage]
         if not remaining:
             failure_rate[stage] = 0  # 도달한 사람이 없으면 실패율은 0
         else:

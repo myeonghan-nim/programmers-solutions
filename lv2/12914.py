@@ -3,8 +3,7 @@ def solution(n):
     # 시간 복잡도: O(n)
     if n < 3:
         return n
-    else:
-        a, b = 1, 2
-        for _ in range(3, n + 1):
-            a, b = b, (a + b) % 1234567  # 수가 너무 커지지 않게 매번 나머지만 남긴다
-        return b
+    a, b = 1, 2
+    for _ in range(3, n + 1):
+        a, b = b, (a + b) % 1234567  # 수가 너무 커지지 않게 매번 나머지만 남긴다
+    return b

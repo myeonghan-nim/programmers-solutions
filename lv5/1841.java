@@ -79,7 +79,7 @@ class Solution {
         for (int i = 0; i < pins.length; i++) {
             order[i] = i;
         }
-        Arrays.sort(order, (p, q) -> sign * Long.signum(cross(apex, pins[p], pins[q])) > 0 ? -1 : (p.equals(q) ? 0 : 1));
+        Arrays.sort(order, (p, q) -> -sign * Long.signum(cross(apex, pins[p], pins[q])));
         int[] result = new int[pins.length];
         for (int i = 0; i < pins.length; i++) {
             result[i] = order[i];

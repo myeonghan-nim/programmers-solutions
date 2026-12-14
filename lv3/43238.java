@@ -8,7 +8,7 @@ class Solution {
         }
 
         long lo = 1;
-        long hi = minTime * n * 1L;
+        long hi = minTime * n;
 
         while (lo < hi) {
             long mid = (lo + hi) / 2;

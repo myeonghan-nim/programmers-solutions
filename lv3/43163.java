@@ -26,7 +26,7 @@ class Solution {
             int idx = cur[0];
             int cnt = cur[1];
             for (int nxt = 0; nxt < words.length; nxt++) {
-                if (!words[idx].equals(words[nxt]) && oneDiff(words[idx], words[nxt]) && route[nxt] == 0) {
+                if (oneDiff(words[idx], words[nxt]) && route[nxt] == 0) {
                     q.offer(new int[] { nxt, cnt + 1 });
                     route[nxt] = cnt + 1;
                 }

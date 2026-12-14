@@ -32,18 +32,18 @@ def solution(k, num, links):
 
         for node in order:
             left, right = links[node]
-            a = remain[left] if left != -1 else 0
-            b = remain[right] if right != -1 else 0
-            w = num[node]
+            left_size = remain[left] if left != -1 else 0
+            right_size = remain[right] if right != -1 else 0
+            people = num[node]
 
-            if w + a + b <= limit:
-                remain[node] = w + a + b
-            elif w + min(a, b) <= limit:
+            if people + left_size + right_size <= limit:
+                remain[node] = people + left_size + right_size
+            elif people + min(left_size, right_size) <= limit:
                 cuts += 1
-                remain[node] = w + min(a, b)
+                remain[node] = people + min(left_size, right_size)
             else:
                 cuts += 2
-                remain[node] = w
+                remain[node] = people
 
             if cuts >= k:  # 그룹 수는 끊은 횟수 + 1
                 return False
