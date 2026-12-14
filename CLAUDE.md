@@ -5,7 +5,7 @@ File locations and names follow README.md.
 
 ## Working rules
 
-Claude and Codex both follow these. Keep the rule lines word for word.
+Keep the rule lines word for word.
 
 - Reply language: All user-facing text in Korean (reports, progress, questions, Bash descriptions). Re-check after context compaction, where English drift recurs. Code, paths, commands, identifiers stay as-is.
 - Commit messages: One line `<type>: <message>` + `Co-Authored-By` trailer only. No body, no other footers; breaking change = `<type>!:`. Conventional Commits types; message in English, lowercase, imperative, readable without session context (no `R1`, `Phase 2`). One commit carries one meaning: split by unit (a rule change, a tool with its test, a skill, a vendored plugin), and a rule carried in several files changes in one commit. Show the groups as a table before committing; the split and the table apply to a first import too.
@@ -66,7 +66,6 @@ These override "When changing code" where they conflict: refining a solution fix
 
 ## Harness
 
-- Harness files (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.githooks/`) are written in English; Korean stays only in words the user says, comment text written into solutions and quoted labels.
+- Harness files (`CLAUDE.md`, `.claude/`, `.githooks/`) are written in English; Korean stays only in words the user says, comment text written into solutions and quoted labels.
 - Move a correction the user gives twice into this file; keep a first-time one in memory only, and delete the memory once moved.
 - Do not record when or why a rule changed.
-- When `AGENTS.md` changes, update the lines here that it points to, and the reverse.
