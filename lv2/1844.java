@@ -2,6 +2,8 @@ import java.util.ArrayDeque;
 
 public class Solution {
     public int solution(int[][] maps) {
+        // (0, 0)에서 너비 우선 탐색(가까운 칸부터 층층이 확인)을 하면 어떤 칸에 처음 닿은 거리가 곧 최단 거리이므로, 상대 진영 칸의 거리를 답으로 하고 닿지 못했으면 -1을 낸다.
+        // 시간 복잡도: O(n * m)
         int n = maps.length;
         int m = maps[0].length;
         int[][] dist = new int[n][m];

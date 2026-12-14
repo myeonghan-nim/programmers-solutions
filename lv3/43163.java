@@ -2,6 +2,8 @@ import java.util.*;
 
 class Solution {
     public int solution(String begin, String target, String[] words) {
+        // 한 글자만 다른 단어끼리 이동할 수 있다고 보고, begin에서 너비 우선 탐색으로 각 단어까지의 최소 변환 횟수를 구한다. target이 words에 없거나 닿지 못하면 0이다.
+        // 시간 복잡도: O(V^2 * L) (V = 단어 수, L = 단어 길이)
         int[] route = new int[words.length];
         ArrayDeque<int[]> q = new ArrayDeque<>();
 

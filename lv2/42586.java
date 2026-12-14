@@ -3,6 +3,8 @@ import java.util.List;
 
 class Solution {
     public int[] solution(int[] progresses, int[] speeds) {
+        // 기능마다 완료까지 걸리는 날을 구한 뒤 앞에서부터 묶는다. 뒤 기능이 묶음 첫 기능의 배포일 안에 끝나면 같은 날 함께 배포되고, 더 늦으면 새 묶음을 시작한다.
+        // 시간 복잡도: O(n)
         List<Integer> batches = new ArrayList<>();
 
         List<Integer> completed = new ArrayList<>();
