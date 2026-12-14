@@ -1,23 +1,27 @@
+from heapq import heappop, heappush
+
+
 def solution(n, s, a, b, fares):
-    # 모든 지점 쌍 사이의 최저 요금을 한 번에 구하는 플로이드-워셜을 돌린 뒤, 합승을 끝내고 헤어지는 지점 i를 전부 시도해 (s→i 합승) + (i→a) + (i→b)의 최솟값을 찾는다. i가 s이면 처음부터 따로 가는 경우도 자동으로 포함된다.
-    # 시간 복잡도: O(n^3)
-    answer = float('inf')
-    graph = [[float('inf')] * (n + 1) for _ in range(n + 1)]
+    # s, a, b 각각에서 다익스트라로 모든 지점까지의 최저 요금을 구한다. 길은 양방향이라 i에서 a까지의 요금은 a에서 i까지의 요금과 같으므로, 헤어지는 지점 i마다 (s→i) + (a→i) + (b→i)의 최솟값이 답이다.
+    # 시간 복잡도: O(E log n) (E는 fares의 길이)
+    graph = [[] for _ in range(n + 1)]
+    for c, d, f in fares:
+        graph[c].append((d, f))
+        graph[d].append((c, f))
 
-    for i in range(1, n + 1):
-        graph[i][i] = 0
+    def cheapest_from(start):
+        cost = [float("inf")] * (n + 1)
+        cost[start] = 0
+        heap = [(0, start)]
+        while heap:
+            spent, node = heappop(heap)
+            if spent > cost[node]:
+                continue  # 이미 더 싼 요금으로 확정된 지점
+            for nxt, fare in graph[node]:
+                if spent + fare < cost[nxt]:
+                    cost[nxt] = spent + fare
+                    heappush(heap, (cost[nxt], nxt))
+        return cost
 
-    for fare in fares:
-        c, d, f = fare
-        graph[c][d] = f
-        graph[d][c] = f
-
-    for k in range(1, n + 1):
-        for i in range(1, n + 1):
-            for j in range(1, n + 1):
-                graph[i][j] = min(graph[i][j], graph[i][k] + graph[k][j])
-
-    for i in range(1, n + 1):
-        answer = min(answer, graph[s][i] + graph[i][a] + graph[i][b])
-
-    return answer
+    from_s, from_a, from_b = cheapest_from(s), cheapest_from(a), cheapest_from(b)
+    return min(from_s[i] + from_a[i] + from_b[i] for i in range(1, n + 1))
