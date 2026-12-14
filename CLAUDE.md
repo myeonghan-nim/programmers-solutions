@@ -51,6 +51,7 @@ These override "When changing code" where they conflict: refining a solution fix
 - When the user moves on to the next problem without remarks on a solution, they submitted it on Programmers and it passed. Treat it as graded and add no "not graded" caveat to later reports.
 - When changing an existing solution's logic, confirm identical results by brute-force comparison in a temp folder outside the repo before committing.
 - Before committing, run `uv run ruff check .` and `uv run ruff format .`.
+  `.githooks/pre-commit` blocks a commit that fails either; enable it once per machine with `git config core.hooksPath .githooks`.
 
 ## Counting remaining problems
 
